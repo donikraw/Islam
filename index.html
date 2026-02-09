@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovis_islam</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+    <div id="userAccount" class="header-profile" style="display: none;" onclick="openProfileModal()">
+        <div class="profile-card">
+            <img id="userAvatar" src="" alt="Avatar" class="avatar">
+        </div>
+    </div>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div id="loginForm">
+                <h2 class="modal-title" style="color: #ffcc00;">Kirish</h2>
+                <input type="text" id="loginUser" placeholder="Username yoki Email">
+                <input type="password" id="loginPass" placeholder="Parol">
+                <button onclick="login()" class="main-btn">Kirish</button>
+                <p>Akkauntingiz yo'qmi? <span onclick="toggleAuth()" style="cursor:pointer; color: #ffcc00;">Ro'yxatdan o'ting</span></p>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <h2 class="modal-title" style="color: #ffcc00;">Ro'yxatdan o'tish</h2>
+                <div id="regStep1">
+                    <input type="text" id="regName" placeholder="To'liq ism">
+                    <input type="text" id="regUsername" placeholder="Username">
+                    <input type="email" id="regEmail" placeholder="Email manzilingiz">
+                    <input type="password" id="regPass" placeholder="Parol yarating">
+                    
+                    <div id="telegramLinkBox" style="display:none;">
+                        <p>Kodni olish uchun botga kiring va <b>START</b> bosing:</p>
+                        <a id="botLink" href="#" target="_blank" style="color: #0088cc;">@takeurcode_bot</a>
+                    </div>
+
+                    <button id="sendCodeBtn" onclick="sendOTP()" class="main-btn">Email orqali kod olish</button>
+                    
+                    <button onclick="registerViaTelegram()" class="main-btn" style="margin-top: 10px; background: #0088cc; color: white; border: none;">
+                        Telegram orqali ro'yxatdan o'tish
+                    </button>
+                </div>
+
+                <div id="regStep2" style="display: none;">
+                    <input type="text" id="verifyCode" placeholder="Kod kiriting" maxlength="6">
+                    <button onclick="confirmRegister()" class="main-btn">Tasdiqlash</button>
+                    <p>Kod kelmadimi? <span onclick="sendOTP(true)" style="color: #ffcc00; cursor: pointer;">Qayta yuborish</span></p>
+                </div>
+                <p>Akkauntingiz bormi? <span onclick="toggleAuth()" style="cursor:pointer; color: #ffcc00;">Kirish</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="closeProfileModal()">&times;</span>
+            <h2 style="color: #ffcc00;">Profil</h2>
+            <div class="upload-section">
+                <img id="profilePreview" src="" alt="Avatar" class="avatar-preview">
+                <label for="imageUpload" class="upload-label">Rasm o'zgartirish</label>
+                <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(event)" style="display: none;">
+            </div>
+            <input type="text" id="editName" placeholder="Ismni o'zgartirish">
+            <input type="password" id="editPass" placeholder="Yangi parol">
+            <button onclick="saveProfile()" class="main-btn">Saqlash</button>
+            <button onclick="logout()" class="logout-btn-full">Chiqish</button>
+        </div>
+    </div>
+
+    
+
+    <nav class="category-nav">
+        <button onclick="showSection('recitations')" class="nav-btn active" id="btn-recitations">Qiroatlar</button>
+        <button onclick="showSection('lectures')" class="nav-btn" id="btn-lectures">Ma'ruzalar</button>
+    </nav>
+
+    <section id="recitations" class="video-gallery">
+        <div id="videoContainer" class="video-grid"></div>
+        <div style="text-align: center; margin-top: 30px;">
+            <button id="loadMoreBtn" onclick="loadContent('recitations')" class="nav-btn">Yana ko'rish</button>
+        </div>
+    </section>
+
+    <section id="lectures" class="video-gallery" style="display: none;">
+        <div id="lecturesContainer" class="video-grid"></div>
+        <div style="text-align: center; margin-top: 30px;">
+            <button id="loadMoreLecturesBtn" onclick="loadContent('lectures')" class="nav-btn">Yana ko'rish</button>
+        </div>
+    </section>
+
+    <footer class="contact-footer">
+        <div class="contact-links">
+            <a href="https://t.me/ur_danielo" target="_blank" class="contact-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L2 8.5L9.5 12L18 7L11 13.5L11.5 21L15 17.5L20 21L22 2Z"></path></svg>
+            </a>
+            <a href="https://instagram.com/ur_danielo" target="_blank" class="contact-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+        </div>
+        <p class="dev-text">создатель <strong>Daniel</strong></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
